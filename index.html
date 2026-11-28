@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F4ED">
+<title>你更适合学生会的哪个部门 · 二次纳新适配测评</title>
+<style>
+:root{
+  --ink:#132135;
+  --ink-2:#43536A;
+  --ink-3:#7E8B9C;
+  --line:#E6E0D4;
+  --line-2:#F0EBE1;
+  --card:#FFFFFF;
+  --bg:#F7F4ED;
+  --brand:#123A66;
+  --brand-2:#2C6BA8;
+  --brand-3:#EDF3FA;
+  --accent:#E4702A;
+  --accent-2:#F7B27A;
+  --accent-soft:#FDEEE2;
+  --ok:#2E7F6B;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC","Noto Sans CJK SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  line-height:1.65;
+  letter-spacing:.012em;
+  background:
+    radial-gradient(1000px 560px at 8% -12%, #E7EFF9 0%, rgba(231,239,249,0) 62%),
+    radial-gradient(760px 460px at 104% -6%, #FCEBDF 0%, rgba(252,235,223,0) 58%),
+    linear-gradient(180deg,#FBF8F2 0%,#F5F1E9 55%,#F1EDE4 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:radial-gradient(rgba(18,58,102,.06) 1px, transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%);
+  z-index:0;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 46px;position:relative;z-index:1}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+p,.opt-t,#qTitle,.ans-t,.ans-q,.note p,h1,h2,h3,h4{text-wrap:pretty}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0 18px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+  width:36px;height:36px;border-radius:11px;flex:none;
+  background:linear-gradient(145deg,var(--brand-2),var(--brand));
+  color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600;
+  box-shadow:0 8px 18px -10px rgba(18,58,102,.9);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text b{font-size:14.5px;font-weight:600;letter-spacing:.02em}
+.brand-text i{font-style:normal;font-size:11.5px;color:var(--ink-3);letter-spacing:.14em}
+.top-note{
+  font-size:11.5px;letter-spacing:.12em;color:var(--ink-3);
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap;
+}
+
+/* ---------- screens ---------- */
+.screen{display:none}
+.screen.is-active{display:block;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--card);
+  border:1px solid rgba(19,33,53,.06);
+  border-radius:26px;
+  padding:38px 38px 34px;
+  box-shadow:var(--shadow);
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  gap:26px;
+  align-items:center;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--brand-3);color:var(--brand-2);
+  padding:6px 13px;border-radius:999px;
+  font-size:12px;letter-spacing:.08em;font-weight:500;
+}
+.dot-pulse{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(228,112,42,.18)}
+.hero h1{
+  font-size:clamp(27px,4.6vw,40px);
+  line-height:1.34;
+  margin:18px 0 14px;
+  font-weight:700;
+  letter-spacing:-.005em;
+}
+.hero h1 em{font-style:normal;color:var(--brand-2)}
+.lede{color:var(--ink-2);font-size:15px;margin:0 0 22px;max-width:34em}
+.meta-row{display:flex;gap:26px;padding:16px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.meta{display:flex;align-items:baseline;gap:6px}
+.meta b{font-size:22px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.meta span{font-size:12.5px;color:var(--ink-3)}
+.hero-actions{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+.hint{font-size:12.5px;color:var(--ink-3)}
+
+/* ---------- buttons ---------- */
+.btn{
+  border:0;cursor:pointer;border-radius:13px;
+  padding:12px 22px;font-size:14.5px;font-weight:600;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  white-space:nowrap;
+}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-primary{
+  background:linear-gradient(140deg,#245C9E,var(--brand));
+  color:#fff;
+  box-shadow:0 14px 26px -16px rgba(18,58,102,.95);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 30px -16px rgba(18,58,102,.95)}
+.btn-primary:active{transform:translateY(0)}
+.btn-lg{padding:15px 30px;font-size:15.5px;border-radius:14px}
+.btn-ghost{background:transparent;color:var(--ink-2);border:1.5px solid var(--line);padding:11px 20px}
+.btn-ghost:hover{border-color:#BFD2E6;color:var(--brand-2);background:#F8FBFE}
+.btn:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- hero art ---------- */
+.hero-art{align-self:center}
+.hero-art svg{width:100%;height:auto;max-width:400px;margin:0 auto}
+
+/* ---------- dept strip ---------- */
+.dept-strip{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:2px 4px}
+.strip-label{font-size:11.5px;letter-spacing:.16em;color:var(--ink-3);white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(19,33,53,.07);
+  border-radius:999px;padding:4px 10px 4px 4px;
+  font-size:12px;color:var(--ink-2);white-space:nowrap;
+}
+.chip i{
+  width:19px;height:19px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  font-style:normal;font-size:10px;color:#fff;font-weight:500;
+}
+
+/* ---------- note cards ---------- */
+.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.note{
+  background:rgba(255,255,255,.6);
+  border:1px solid rgba(19,33,53,.06);
+  border-radius:16px;padding:16px 18px;
+}
+.note h4{margin:0 0 7px;font-size:13.5px;color:var(--brand);letter-spacing:.02em}
+.note p{margin:0;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+
+/* ---------- 招新要求 ---------- */
+.req-band{
+  margin-top:14px;padding:15px 18px;border-radius:16px;
+  border:1px dashed rgba(19,33,53,.14);
+  background:rgba(255,255,255,.45);
+  display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;
+}
+.req-k{
+  font-size:12px;color:var(--brand);font-weight:600;letter-spacing:.06em;
+  white-space:nowrap;padding-top:2px;position:relative;padding-left:11px;
+}
+.req-k::before{
+  content:"";position:absolute;left:0;top:4px;width:3px;height:12px;border-radius:2px;background:var(--accent);
+}
+.req-list{
+  margin:0;padding:0;list-style:none;display:grid;gap:7px 26px;
+  grid-template-columns:repeat(2,minmax(0,1fr));flex:1;min-width:0;
+}
+.req-list li{
+  font-size:12.5px;color:var(--ink-2);line-height:1.6;position:relative;padding-left:13px;
+}
+.req-list li::before{
+  content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:rgba(27,78,140,.35);
+}
+
+/* ---------- quiz ---------- */
+.quiz-top{margin-bottom:14px}
+.progress-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:9px}
+#qCounter{font-size:13px;color:var(--ink-2);font-weight:600;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+#qAnswered{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.progress-right{display:flex;align-items:center;gap:10px}
+.finish-link{
+  border:0;background:var(--accent-soft);color:#B4551F;
+  font-size:11.5px;font-weight:600;letter-spacing:.03em;
+  padding:4px 10px;border-radius:999px;cursor:pointer;
+  transition:background .16s ease,color .16s ease;
+}
+.finish-link:hover{background:#F9DCC7;color:#9A4416}
+.finish-link[hidden]{display:none}
+.progress{height:6px;border-radius:99px;background:#E7E1D4;overflow:hidden}
+.progress i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--brand-2),var(--brand));
+  transition:width .45s cubic-bezier(.2,.8,.2,1);
+}
+.qcard{
+  background:var(--card);
+  border:1px solid rgba(19,33,53,.06);
+  border-radius:24px;
+  padding:34px 34px 26px;
+  box-shadow:var(--shadow);
+}
+.qcard.anim{animation:qIn .34s ease both}
+@keyframes qIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.qkicker{
+  font-size:11.5px;letter-spacing:.2em;color:var(--accent);
+  font-weight:600;margin-bottom:12px;
+}
+#qTitle{
+  font-size:clamp(19px,2.9vw,23px);
+  line-height:1.55;margin:0 0 22px;font-weight:700;letter-spacing:.005em;
+}
+.opts{display:grid;gap:10px}
+.opt{
+  display:flex;align-items:flex-start;gap:13px;
+  width:100%;text-align:left;
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:15px;
+  padding:14px 16px;
+  cursor:pointer;
+  transition:border-color .16s ease, background .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.opt:hover{border-color:#C4D6E8;background:#FBFDFF;transform:translateY(-1px)}
+.opt:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.opt-k{
+  width:23px;height:23px;border-radius:8px;flex:none;margin-top:1px;
+  background:#F2EDE3;color:#7C8798;
+  display:grid;place-items:center;
+  font-size:12px;font-weight:600;
+  transition:background .16s ease,color .16s ease;
+}
+.opt-t{flex:1;font-size:14.5px;line-height:1.62;color:var(--ink)}
+.opt-check{
+  width:19px;height:19px;border-radius:50%;flex:none;margin-top:2px;
+  border:1.5px solid var(--line);
+  position:relative;
+  transition:border-color .16s ease, background .16s ease;
+}
+.opt-check::after{
+  content:"";position:absolute;inset:0;margin:auto;
+  width:9px;height:9px;border-radius:50%;
+  background:transparent;transition:background .16s ease;
+}
+.opt.is-sel{border-color:var(--brand-2);background:#F5F9FE;box-shadow:0 0 0 3px rgba(44,107,168,.11)}
+.opt.is-sel .opt-k{background:var(--brand-2);color:#fff}
+.opt.is-sel .opt-check{border-color:var(--brand-2)}
+.opt.is-sel .opt-check::after{background:var(--brand-2)}
+.qfoot{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.qfoot-hint{font-size:12px;color:var(--ink-3)}
+.kbd-hint{font-size:11.5px;color:#A6B0BD}
+.dots-wrap{padding:16px 2px 6px}
+.dots{display:flex;gap:5px}
+.dot{
+  flex:1;height:7px;min-width:6px;border:0;padding:0;
+  border-radius:99px;background:#E4DECF;cursor:pointer;
+  transition:background .2s ease, transform .2s ease;
+}
+.dot:hover{transform:scaleY(1.5)}
+.dot.is-done{background:#A6C4E2}
+.dot.is-miss{background:#E9A87F}
+.dot.is-cur{background:var(--brand)}
+.quiz-nav{
+  position:sticky;bottom:12px;z-index:5;
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:16px;padding:10px;
+  border-radius:18px;
+  background:rgba(250,247,241,.86);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(19,33,53,.06);
+}
+
+/* ---------- result ---------- */
+.result-hero{
+  position:relative;overflow:hidden;
+  border-radius:24px;
+  padding:30px 32px;
+  background:linear-gradient(135deg,#123A66 0%,#1D5B99 58%,#2A6FAE 100%);
+  color:#fff;
+  display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;
+  box-shadow:0 26px 54px -34px rgba(18,58,102,.95);
+}
+.result-hero::after{
+  content:"";position:absolute;right:-70px;top:-80px;
+  width:250px;height:250px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.18);
+}
+.result-hero::before{
+  content:"";position:absolute;right:-30px;bottom:-110px;
+  width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(247,178,122,.22),rgba(247,178,122,0) 70%);
+}
+.ring-wrap{position:relative;width:136px;height:136px;flex:none}
+.ring{width:136px;height:136px}
+#ringFg{transition:stroke-dashoffset 1.15s cubic-bezier(.25,.8,.25,1)}
+.ring-txt{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;line-height:1.15;
+}
+.ring-txt b{font-size:31px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ring-txt b i{font-style:normal;font-size:14px;font-weight:500;opacity:.72;margin-left:1px}
+.ring-txt span{font-size:11px;letter-spacing:.14em;opacity:.7;margin-top:4px}
+.rh-main{position:relative;z-index:1}
+.rh-side{
+  display:none;position:relative;z-index:1;
+  border-left:1px solid rgba(255,255,255,.16);
+  padding-left:22px;min-width:208px;
+}
+.rh-side-t{font-size:10.5px;letter-spacing:.16em;opacity:.62;margin:0 0 10px}
+.rh-mini{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin-bottom:9px}
+.rh-mini span{font-size:11.5px;opacity:.82;white-space:nowrap}
+.rh-mini i{display:block;height:4px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.rh-mini i b{display:block;height:100%;border-radius:99px;background:#F7B27A}
+.rh-mini em{font-style:normal;font-size:11.5px;opacity:.9;font-variant-numeric:tabular-nums}
+@media (min-width:901px){
+  .rh-side{display:block}
+  .result-hero{grid-template-columns:auto 1fr auto}
+}
+.rh-kicker{font-size:11.5px;letter-spacing:.2em;opacity:.72}
+.rh-main h2{margin:6px 0 4px;font-size:clamp(24px,4vw,32px);font-weight:700;letter-spacing:.01em}
+.rh-sub{margin:0 0 14px;font-size:13px;opacity:.78}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.tag{
+  font-size:12px;padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+}
+.tag-soft{background:rgba(255,255,255,.07)}
+
+.panel{
+  background:var(--card);
+  border:1px solid rgba(19,33,53,.06);
+  border-radius:20px;
+  padding:24px 26px;
+  margin-top:14px;
+  box-shadow:0 14px 34px -30px rgba(18,35,60,.6);
+}
+.panel h3{
+  margin:0 0 12px;font-size:16.5px;font-weight:700;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.panel h3::before{
+  content:"";width:4px;height:15px;border-radius:2px;flex:none;
+  background:linear-gradient(var(--accent-2),var(--accent));
+}
+.panel p{margin:0 0 12px;font-size:14px;color:var(--ink-2);line-height:1.8}
+.panel p:last-child{margin-bottom:0}
+.panel-sub{font-size:12.5px!important;color:var(--ink-3)!important;margin-bottom:16px!important}
+.panel-tag{
+  font-size:11px;font-weight:500;letter-spacing:.06em;
+  color:var(--brand-2);background:var(--brand-3);
+  padding:3px 9px;border-radius:999px;margin-left:auto;
+}
+.quote{
+  margin:16px 0;
+  padding:14px 18px;
+  background:#FBF7F0;
+  border-left:3px solid var(--accent-2);
+  border-radius:0 12px 12px 0;
+}
+.quote span{
+  display:block;font-size:11px;letter-spacing:.14em;color:var(--accent);
+  margin-bottom:5px;font-weight:600;
+}
+.quote q{quotes:none;font-size:14px;color:var(--ink);line-height:1.7}
+.muted{font-size:13px!important;color:var(--ink-3)!important;padding-top:12px;border-top:1px dashed var(--line)}
+
+.bars{display:grid;gap:4px}
+.bar-row{display:grid;grid-template-columns:76px 1fr 44px;gap:12px;align-items:center;padding:6px 0}
+.bar-label{font-size:13px;color:var(--ink-2)}
+.bar-track{height:9px;border-radius:99px;background:#F0ECE2;overflow:hidden}
+.bar-fill{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#2C6BA8,#123A66);
+  transition:width .95s cubic-bezier(.2,.8,.2,1);
+}
+.bar-foot{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.bar-note{font-size:11.5px;color:var(--ink-3)}
+.bar-val{font-size:13px;font-weight:600;color:var(--brand);text-align:right;font-variant-numeric:tabular-nums}
+
+.rank-row{
+  display:grid;grid-template-columns:1fr auto;
+  gap:7px 12px;padding:11px 0;
+  border-bottom:1px dashed var(--line-2);
+}
+.rank-row:last-child{border-bottom:0}
+.rank-name{font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rank-name em{font-style:normal;font-size:11.5px;color:var(--ink-3)}
+.rank-pct{font-size:13.5px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.rank-bar{grid-column:1/-1;height:6px;border-radius:99px;background:#F1EDE3;overflow:hidden}
+.rank-bar i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:#BFD3E6;
+  transition:width .95s cubic-bezier(.2,.8,.2,1);
+}
+.rank-row.is-top .rank-name{font-weight:700;color:var(--brand)}
+.rank-row.is-top .rank-pct{color:var(--accent)}
+.rank-row.is-top .rank-bar i{background:linear-gradient(90deg,var(--accent-2),var(--accent))}
+.mini-flag{
+  font-size:10.5px;padding:2px 8px;border-radius:999px;
+  background:var(--accent-soft);color:#B4551F;font-weight:600;letter-spacing:.04em;
+}
+.mini-flag.blue{background:var(--brand-3);color:var(--brand-2)}
+
+.dot-list{list-style:none;padding:0;margin:0}
+.dot-list li{
+  position:relative;padding-left:20px;margin:9px 0;
+  font-size:14px;color:var(--ink-2);line-height:1.75;
+}
+.dot-list li::before{
+  content:"";position:absolute;left:2px;top:.68em;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--brand-2);
+}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+ol.steps li{
+  position:relative;padding-left:38px;margin:12px 0;
+  font-size:14px;color:var(--ink-2);line-height:1.75;
+}
+ol.steps li::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;left:0;top:1px;
+  width:24px;height:24px;border-radius:8px;
+  background:#F3EEE2;color:#8A6A3F;
+  display:grid;place-items:center;
+  font-size:12px;font-weight:600;
+}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mini-card{
+  background:var(--card);border:1px solid rgba(19,33,53,.06);
+  border-radius:18px;padding:18px 20px;
+  box-shadow:0 14px 34px -32px rgba(18,35,60,.6);
+}
+.mini-card h4{margin:0 0 7px;font-size:13px;color:var(--brand);letter-spacing:.04em}
+.mini-card p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.75}
+.mini-warn{background:#FDF8F2;border-color:#F0E2D2}
+.mini-warn h4{color:#A9612C}
+
+.ans-list{display:grid;gap:8px}
+.ans-row{
+  display:flex;gap:11px;align-items:flex-start;
+  width:100%;text-align:left;
+  background:#FCFAF6;border:1px solid var(--line-2);
+  border-radius:12px;padding:11px 13px;cursor:pointer;
+  transition:border-color .16s ease, background .16s ease;
+}
+.ans-row:hover{border-color:#C4D6E8;background:#F7FAFE}
+.ans-row:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+.ans-n{
+  flex:none;width:22px;height:22px;border-radius:7px;
+  background:#EFEADF;color:#7C8798;
+  display:grid;place-items:center;font-size:11px;font-weight:600;
+}
+.ans-body{flex:1;min-width:0;display:block}
+.ans-q{display:block;font-size:11.5px;color:var(--ink-3);margin-bottom:4px;line-height:1.55}
+.ans-t{display:block;font-size:13.5px;color:var(--ink);line-height:1.6}
+.ans-edit{flex:none;font-size:11.5px;color:var(--brand-2);padding-top:2px;white-space:nowrap}
+.result-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.result-note{font-size:12px;color:var(--ink-3);margin:16px 0 0;text-align:center;line-height:1.8}
+
+/* ---------- footer ---------- */
+.foot{margin-top:38px;padding-top:18px;border-top:1px solid rgba(19,33,53,.08);text-align:center}
+.foot p{margin:0;font-size:12px;color:var(--ink-2);letter-spacing:.04em}
+.foot-sub{font-size:11.5px!important;color:var(--ink-3)!important;margin:6px auto 0!important;line-height:1.9;max-width:640px}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:92px;
+  transform:translate(-50%,16px);
+  background:#132135;color:#fff;
+  padding:12px 22px;border-radius:999px;
+  font-size:13.5px;line-height:1.5;
+  opacity:0;pointer-events:none;
+  transition:opacity .26s ease, transform .26s ease;
+  z-index:99;max-width:88vw;text-align:center;
+  box-shadow:0 16px 34px -18px rgba(0,0,0,.7);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:820px){
+  .hero{padding:30px 26px;grid-template-columns:1fr;gap:8px}
+  .hero-art{order:2;max-width:380px;margin:2px auto 0}
+  .note-grid{grid-template-columns:1fr}
+  .result-hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 22px;gap:16px}
+  .rh-main{text-align:center}
+  .tagrow{justify-content:center}
+  .two-col{grid-template-columns:1fr}
+  .panel{padding:20px 20px}
+  .qcard{padding:26px 20px 22px}
+  .result-actions .btn{flex:1}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px 40px}
+  .topbar{padding:16px 0 14px}
+  .top-note{display:none}
+  .hero{padding:26px 20px 24px;border-radius:22px}
+  .hero h1{margin:14px 0 12px}
+  .meta-row{gap:18px;padding:13px 0}
+  .meta{flex-direction:column;align-items:flex-start;gap:0}
+  .meta b{font-size:20px}
+  .hero-actions{gap:10px;margin-top:20px}
+  .btn-lg{width:100%;justify-content:center}
+  .hint{width:100%;text-align:center}
+  .note-grid{margin-top:20px}
+  .req-band{padding:14px 15px;gap:10px}
+  .req-list{grid-template-columns:1fr;gap:6px}
+  .req-k{padding-top:0}
+  .qcard{padding:22px 16px 18px;border-radius:20px}
+  .opt{padding:13px 13px;gap:11px}
+  .opt-t{font-size:14px}
+  .quiz-nav{padding:8px;border-radius:16px;bottom:8px}
+  .quiz-nav .btn{padding:11px 16px;font-size:14px}
+  .kbd-hint{display:none}
+  .result-hero{padding:24px 18px}
+  .ring-wrap,.ring{width:118px;height:118px}
+  .ring-txt b{font-size:27px}
+  .panel{padding:18px 16px;border-radius:16px}
+  .bar-row{grid-template-columns:64px 1fr 40px;gap:9px}
+  .ans-edit{display:none}
+  .result-note{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">学</span>
+      <span class="brand-text"><b>校学生会</b><i>部门匹配测评</i></span>
+    </div>
+    <span class="top-note">二次纳新 · 志愿者</span>
+  </header>
+
+  <main>
+
+    <!-- ========== 首页 ========== -->
+    <section class="screen is-active" id="screen-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="badge"><span class="dot-pulse"></span>二次纳新 · 部门适配测评</span>
+          <h1>你更适合<br><em>学生会的哪个部门</em>？</h1>
+          <p class="lede">15 道情境题，不贴标签，只问你在具体事情上的选择。答完立刻看到最匹配的部门、五项能力维度和二面建议。</p>
+          <div class="meta-row">
+            <div class="meta"><b>15</b><span>道情境题</span></div>
+            <div class="meta"><b>4</b><span>分钟完成</span></div>
+            <div class="meta"><b>6</b><span>个部门匹配</span></div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" id="startBtn">开始测评</button>
+            <span class="hint">可随时返回修改 · 支持重新测试</span>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <svg viewBox="0 0 420 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="inkG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2C6BA8"/><stop offset="1" stop-color="#123A66"/>
+              </linearGradient>
+              <linearGradient id="warmG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#F7B27A"/><stop offset="1" stop-color="#E4702A"/>
+              </linearGradient>
+              <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+                <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#123A66" flood-opacity="0.17"/>
+              </filter>
+            </defs>
+
+            <circle cx="210" cy="196" r="152" fill="#EDF3FA"/>
+            <circle cx="210" cy="196" r="126" fill="none" stroke="#C6D8EB" stroke-width="1.4" stroke-dasharray="5 9"/>
+            <circle cx="210" cy="196" r="90" fill="none" stroke="#D9E4F0" stroke-width="1.4"/>
+
+            <g filter="url(#soft)" transform="rotate(-4 210 190)">
+              <rect x="110" y="108" width="204" height="160" rx="20" fill="#FFFFFF"/>
+              <rect x="126" y="120" width="26" height="26" rx="8" fill="#EDF3FA"/>
+              <text x="139" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#2C6BA8">媒</text>
+              <text x="160" y="139" font-size="13.5" font-weight="700" fill="#132135">媒体宣传部</text>
+              <text x="294" y="140" text-anchor="end" font-size="19" font-weight="700" fill="#E4702A">86%</text>
+              <line x1="126" y1="153" x2="294" y2="153" stroke="#EFEAE0" stroke-width="1"/>
+
+              <text x="126" y="171" font-size="9" fill="#8494A6">沟通连接</text>
+              <rect x="176" y="165" width="118" height="6.5" rx="3.2" fill="#EEF1F5"/>
+              <rect x="176" y="165" width="90" height="6.5" rx="3.2" fill="#2C6BA8"/>
+
+              <text x="126" y="189" font-size="9" fill="#8494A6">创意表达</text>
+              <rect x="176" y="183" width="118" height="6.5" rx="3.2" fill="#EEF1F5"/>
+              <rect x="176" y="183" width="109" height="6.5" rx="3.2" fill="#E4702A"/>
+
+              <text x="126" y="207" font-size="9" fill="#8494A6">组织执行</text>
+              <rect x="176" y="201" width="118" height="6.5" rx="3.2" fill="#EEF1F5"/>
+              <rect x="176" y="201" width="72" height="6.5" rx="3.2" fill="#9FBBD6"/>
+
+              <text x="126" y="225" font-size="9" fill="#8494A6">严谨细致</text>
+              <rect x="176" y="219" width="118" height="6.5" rx="3.2" fill="#EEF1F5"/>
+              <rect x="176" y="219" width="56" height="6.5" rx="3.2" fill="#CBD8E6"/>
+
+              <text x="126" y="243" font-size="9" fill="#8494A6">服务共情</text>
+              <rect x="176" y="237" width="118" height="6.5" rx="3.2" fill="#EEF1F5"/>
+              <rect x="176" y="237" width="40" height="6.5" rx="3.2" fill="#D8DFE8"/>
+            </g>
+
+            <!-- 人物 A -->
+            <g transform="translate(70,306)">
+              <circle cx="0" cy="-13" r="10.5" fill="url(#warmG)"/>
+              <rect x="-15" y="-1" width="30" height="24" rx="12" fill="url(#warmG)"/>
+            </g>
+            <!-- 人物 B -->
+            <g transform="translate(350,112)">
+              <circle cx="0" cy="-13" r="10.5" fill="url(#inkG)"/>
+              <rect x="-15" y="-1" width="30" height="24" rx="12" fill="url(#inkG)"/>
+            </g>
+
+            <!-- 标签 -->
+            <g transform="translate(8,54)">
+              <rect width="92" height="30" rx="15" fill="#FFFFFF" stroke="#E4DED2"/>
+              <circle cx="16" cy="15" r="4" fill="#2C6BA8"/>
+              <text x="28" y="19" font-size="11.5" fill="#43536A">创意表达</text>
+            </g>
+            <g transform="translate(300,302)">
+              <rect width="98" height="30" rx="15" fill="#FFFFFF" stroke="#E4DED2"/>
+              <circle cx="16" cy="15" r="4" fill="#E4702A"/>
+              <text x="28" y="19" font-size="11.5" fill="#43536A">现场执行</text>
+            </g>
+            <g transform="translate(40,354)">
+              <rect width="92" height="30" rx="15" fill="#FFFFFF" stroke="#E4DED2"/>
+              <circle cx="16" cy="15" r="4" fill="#2E7F6B"/>
+              <text x="28" y="19" font-size="11.5" fill="#43536A">服务共情</text>
+            </g>
+
+            <g stroke="#B9CEE3" stroke-width="2" stroke-linecap="round">
+              <path d="M204 332v12M198 338h12"/>
+              <path d="M130 36v10M125 41h10"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="dept-strip">
+        <span class="strip-label">测评覆盖</span>
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <div class="note-grid">
+        <div class="note">
+          <h4>这不是心理测验</h4>
+          <p>题目为原创自评，结果由你每一道题的选择逐项累加得出，不涉及任何专业诊断，也不给你贴固定标签。</p>
+        </div>
+        <div class="note">
+          <h4>不收集个人信息</h4>
+          <p>不需要登录，不填姓名学号。答案只存在当前页面里，关闭标签页即清空，不会上传到任何服务器。</p>
+        </div>
+        <div class="note">
+          <h4>结果可以复算</h4>
+          <p>随时返回修改任意一题，匹配度会重新计算。同一套答案，永远得到同一个结果。</p>
+        </div>
+      </div>
+
+      <div class="req-band">
+        <span class="req-k">这次二纳的四个条件</span>
+        <ul class="req-list">
+          <li>大一在读，能平衡学业与学生工作</li>
+          <li>责任感强，遇事不推诿、不甩锅</li>
+          <li>对所选部门有热忱，愿意从零学新技能</li>
+          <li>认同“服务同学”的初心</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 答题页 ========== -->
+    <section class="screen" id="screen-quiz">
+      <div class="quiz-top">
+        <div class="progress-row">
+          <span id="qCounter">第 1 / 15 题</span>
+          <span class="progress-right">
+            <span id="qAnswered">已答 0 / 15</span>
+            <button type="button" class="finish-link" id="finishBtn" hidden>查看结果</button>
+          </span>
+        </div>
+        <div class="progress"><i id="progressBar"></i></div>
+      </div>
+
+      <div class="qcard" id="qcard">
+        <div class="qkicker" id="qKicker">情境 01</div>
+        <h2 id="qTitle"></h2>
+        <div class="opts" id="opts" role="group" aria-label="选项"></div>
+        <div class="qfoot">
+          <span class="qfoot-hint">点击选项即选中，可返回上一题修改</span>
+          <span class="kbd-hint">键盘：1–4 选择 · ← → 翻题</span>
+        </div>
+      </div>
+
+      <div class="dots-wrap">
+        <div class="dots" id="dots" aria-label="答题进度"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button class="btn btn-ghost" id="prevBtn">上一题</button>
+        <button class="btn btn-primary" id="nextBtn">下一题</button>
+      </div>
+    </section>
+
+    <!-- ========== 结果页 ========== -->
+    <section class="screen" id="screen-result">
+      <div id="resultBody"></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>校学生会 · 二次纳新志愿者适配测评</p>
+    <p class="foot-sub">原创自评工具，结果仅供部门沟通参考，不构成专业心理或职业测评诊断；全部计算在本地浏览器完成。</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   1. 部门与维度定义
+   ========================================================= */
+const DEPTS = [
+  {
+    k:'office', ch:'办', name:'办公室', sub:'日常协调 · 办公事务', color:'#1B4E8C',
+    short:'它同样需要有人把流程和细节稳稳兜住',
+    fit:'你更习惯先确认目标、时间和责任人，再动手。办公室的日常，正是把“没人注意但不能没有”的事做稳：一次会议的座位和纪要、一笔物资的借还、一张排到期末的值班表。',
+    need:'会议、物资、排班、报销，件件都要求条目清楚、有据可查',
+    do:[
+      '统筹各部门的日常协作，跟进任务节点，做会议纪要与工作简报',
+      '管物资台账、借用登记与报销材料，保障每场活动的后勤',
+      '参与“智汇坊·探知途”学风建设项目的策划与落地'
+    ],
+    advice:[
+      '把课程表、学生工作和所有截止时间做成一张总表，练“同时推进多线”',
+      '学会在线表格的筛选、冻结和数据验证，比会写漂亮文案更实用',
+      '下次班级或社团活动，主动认领签到与纪要，攒三份能拿出手的成品'
+    ],
+    tip:'带一份你真实整理过的表格或笔记，讲清它帮谁省了多少时间——比说十句“我很细心”更有说服力。',
+    warn:'办公室大量工作是幕后的、重复的，反馈来得慢，功劳也常常记不到你头上。如果你很需要即时的肯定，可能会觉得闷。'
+  },
+  {
+    k:'media', ch:'媒', name:'媒体宣传部', sub:'内容发布 · 视觉制作', color:'#D9662B',
+    short:'它同样能把你的表达欲变成作品',
+    fit:'你有把想法变成“能被看见的东西”的冲动：先想画面和那句话，再考虑怎么发出去、发给谁。',
+    need:'一个选题从想法到发布，要同时经得起“好看”和“说清楚”两把尺子',
+    do:[
+      '运营公众号（2 万+ 粉丝）、视频号、抖音等全域矩阵：选题、文案、排版、发布',
+      '做海报、主视觉、易拉宝，跟活动现场的拍摄与出图',
+      '用 PS / PR / AE 完成图片与视频制作，做出过全网 38 万+ 浏览的爆款'
+    ],
+    advice:[
+      '现在就做一套三件套：一张海报、一条推文、一条 15 秒竖屏视频，放进作品集',
+      '先练“拍稳、录清、说人话”，设备是最后才需要考虑的事',
+      '每周拆解一个你喜欢的账号，记录它的标题、封面和发布节奏'
+    ],
+    tip:'带作品来，哪怕是给班级做的。说明“你想让别人看到什么”，比“你会什么软件”更打动人。',
+    warn:'宣传节奏跟着活动走，节点前会集中加班；被要求“再出一版”是常态，改稿不等于否定你。'
+  },
+  {
+    k:'rights', ch:'权', name:'权益部', sub:'诉求收集 · 反馈跟进', color:'#A25B3C',
+    short:'它同样需要为具体的人较真',
+    fit:'你对“不公平”和“不方便”很敏感，而且愿意为了别人的事去开口、去追问到底。',
+    need:'从一条吐槽到一份提案，中间全是追问、核对和反复沟通',
+    do:[
+      '收集同学诉求，做问卷与走访，整理成学代会学生提案',
+      '参与“校长下午茶”栏目，把同学的问题带到桌面上',
+      '运营日常反馈渠道，推动“3·15”、考研季送暖、节日暖心活动落地'
+    ],
+    advice:[
+      '挑一个校园小问题，做一次 20 人的小调研，写成两页纸',
+      '练习“带着方案提问题”：不只说哪里不好，也给一条可执行的建议',
+      '记住对接流程：找谁、多久回复、怎么留痕，别让提案停在“已收到”'
+    ],
+    tip:'讲一个你“替别人争取过”的经历，重点说你如何推进、如何收尾，而不是你当时有多生气。',
+    warn:'权益工作周期长、见效慢，很多问题最后只能“部分解决”，需要你接受不完美。'
+  },
+  {
+    k:'pr', ch:'联', name:'外联部', sub:'校外合作 · 院校交流', color:'#6A5AA8',
+    short:'它同样看重你开口的能力',
+    fit:'你不怕开口，也能很快判断对方在意什么。把“陌生”变成“可以谈”，是你的本能。',
+    need:'一次合作从陌生到落笔，靠的是判断对方在意什么，然后守住承诺',
+    do:[
+      '对接京东、闲鱼、招商银行等商家与企业，争取赞助和物资支持',
+      '维护与清华、华电等 60 余所兄弟院校学生会的联络与互访',
+      '管理合作协议、发票与赞助回馈的兑现，别让承诺只停在嘴上'
+    ],
+    advice:[
+      '试着为一次班级活动谈一家小店的支持，哪怕只是几张券',
+      '准备 30 秒自我介绍和 60 秒项目介绍，练到不卡壳',
+      '弄懂常见赞助回馈：露出、摊位、冠名、社群推广，别只会说“我们人多”'
+    ],
+    tip:'给出一个你能想到的合作对象和理由，说清“你能给对方什么”，这是外联最看重的东西。',
+    warn:'对外联络要承受被拒绝，也必须守住承诺与底线：不能为了签下来就随口答应。'
+  },
+  {
+    k:'art', ch:'文', name:'文体部', sub:'文艺活动 · 体育赛事', color:'#C24A6B',
+    short:'它同样需要现场感和临场反应',
+    fit:'你喜欢“现场感”：音乐、灯光、人群的反应，比一份完美的文档更让你兴奋。',
+    need:'舞台上的两小时，靠的是台前台后几十个人的流程和临场反应',
+    do:[
+      '操盘元旦晚会、校园歌手大赛等王牌活动，从策划案一直跟到撤场（一场坐满 1500 人次）',
+      '负责节目审核、彩排、舞台监督与现场调度',
+      '组织球赛、趣味运动会等体育活动，管住现场秩序和气氛'
+    ],
+    advice:[
+      '完整跟一次活动执行，从策划到撤场都别缺席，重点看“谁在什么时候做什么”',
+      '学一点舞台基础：流程表、cue 点、话筒与灯光常识',
+      '把你看过的一场演出拆成“节目单 + 时间轴”，理解节奏是怎么设计出来的'
+    ],
+    tip:'描述你在某场活动里具体负责的那一小块，越具体越可信；说清出问题时你是怎么救场的。',
+    warn:'活动期强度集中、作息不规律，很多时间花在等待和协调上，并不是一直在“燃”。'
+  },
+  {
+    k:'study', ch:'学', name:'学习实践部', sub:'学习活动 · 项目组织', color:'#4C5FA8',
+    short:'它同样奖励“先把事情搞清楚”的习惯',
+    fit:'你习惯先弄清楚“是什么、为什么”，再决定怎么做；也愿意把一件事讲给别人听明白。',
+    need:'打卡、辩论、讲座要真的有用，靠的是把需求摸准、把内容做实',
+    do:[
+      '组织四六级单词打卡（累计破 39 万词）、校级辩论赛与各类干货讲座',
+      '对接 16 个学院的学习需求，把活动铺到院系层面',
+      '整理复习资料与经验帖，做成下一届能直接用的学习资源'
+    ],
+    advice:[
+      '把你最擅长的一门课整理成一份复习笔记，作为能力证明',
+      '试着把一个复杂知识点讲给非本专业的人听，练“讲明白”',
+      '关注四六级、竞赛、保研的时间节点，提前想清楚能配什么活动'
+    ],
+    tip:'给出一个具体的活动设想：面向谁、解决什么问题、怎么判断它有效——比如打卡完成率能到多少。',
+    warn:'学习类活动容易“叫好不叫座”，需要你做长期主义的事，短期看不到声量。'
+  }
+];
+
+const METRICS = [
+  { k:'comm',   name:'沟通连接', desc:'把信息说清楚、把人拉到一起' },
+  { k:'create', name:'创意表达', desc:'把想法变成能被看见的内容' },
+  { k:'exec',   name:'组织执行', desc:'把计划推到有结果' },
+  { k:'serve',  name:'服务共情', desc:'愿意为具体的人多跑一趟' },
+  { k:'rigor',  name:'严谨细致', desc:'让细节和流程不出错' }
+];
+
+/* =========================================================
+   2. 题库：15 道情境题
+   d = 部门得分，m = 维度得分
+   ========================================================= */
+const QUESTIONS = [
+  {
+    q:'二次纳新的面试现场，你比约定时间早到十五分钟，教室还没布置。你会先：',
+    opts:[
+      { t:'把桌椅摆成面试动线，签到表、笔和水都摆到位。', d:{office:3}, m:{exec:3} },
+      { t:'掏出手机拍两张空教室，顺手想好一会儿发什么。', d:{media:3}, m:{create:3} },
+      { t:'去找对接的老师确认流程和场地，别中途出岔子。', d:{pr:3}, m:{comm:3} },
+      { t:'把今天的评分标准再过一遍，想清楚要问什么。', d:{study:3}, m:{rigor:3} }
+    ]
+  },
+  {
+    q:'如果整个学期只能负责一件事，你会选：',
+    opts:[
+      { t:'一份所有人都在用的排班表和物资台账。', d:{office:3}, m:{rigor:3} },
+      { t:'一个从零起号、每周都要更新的公众号。', d:{media:3}, m:{create:3} },
+      { t:'一件拖了很久、终于被推动解决的校园问题。', d:{rights:3}, m:{serve:3} },
+      { t:'一场元旦晚会，从节目单一直排到撤场。', d:{art:3}, m:{exec:3} }
+    ]
+  },
+  {
+    q:'群里有人吐槽“食堂新窗口又贵又难吃”，你的第一反应是：',
+    opts:[
+      { t:'先做一份问卷，样本够了再说话。', d:{rights:3}, m:{rigor:3} },
+      { t:'写成一条有梗的推文，先让大家笑出来。', d:{media:3}, m:{create:3} },
+      { t:'直接去窗口和后勤问成本，要一个明确答复。', d:{pr:3}, m:{comm:3} },
+      { t:'先翻学校近几年的后勤公示和收费标准，看它该不该涨。', d:{study:3}, m:{rigor:3} }
+    ]
+  },
+  {
+    q:'小组讨论时两个人吵起来了，你通常：',
+    opts:[
+      { t:'先让他们各自把话说完，再找共同点。', d:{rights:3}, m:{serve:3} },
+      { t:'抛一个折中方案，先让事情往下走。', d:{office:3}, m:{exec:3} },
+      { t:'明确站到我认可的一方，把理由讲清楚。', d:{pr:3}, m:{comm:3} },
+      { t:'说“先按这个试一次，不行再改”，把气氛拉回来。', d:{art:3}, m:{create:3} }
+    ]
+  },
+  {
+    q:'面对陌生人——老师、商家、外校同学，你一般：',
+    opts:[
+      { t:'不怕开口，能很快找到对方在意什么。', d:{pr:3}, m:{comm:3} },
+      { t:'会提前写好要说的话，材料备齐再去。', d:{office:3}, m:{rigor:3} },
+      { t:'更愿意先用文字把事情一次说清楚。', d:{media:3}, m:{create:3} },
+      { t:'会紧张，但如果是替别人争取，就能硬着头皮上。', d:{rights:3}, m:{serve:3} }
+    ]
+  },
+  {
+    q:'你理想中的学生会工作更接近：',
+    opts:[
+      { t:'有明确的流程和标准，把每件事做扎实。', d:{office:3}, m:{exec:3} },
+      { t:'每件事都能变成一个作品，被人看见。', d:{media:3}, m:{create:3} },
+      { t:'站在台前，把一整场活动撑起来，让气氛热起来。', d:{art:3}, m:{comm:3} },
+      { t:'把一件复杂的事研究透，做成一套能复用的方法。', d:{study:3}, m:{rigor:3} }
+    ]
+  },
+  {
+    q:'期末周和一个临时任务撞在一起，你会：',
+    opts:[
+      { t:'先看清“要做到什么程度”，再决定投入多少。', d:{study:3}, m:{rigor:3} },
+      { t:'拉个群找人换班、求助，把活分出去。', d:{pr:3}, m:{comm:3} },
+      { t:'自己熬夜干完，不太放心交给别人。', d:{art:3}, m:{exec:3} },
+      { t:'先问清楚谁最需要这个结果，先保那一头。', d:{rights:3}, m:{serve:3} }
+    ]
+  },
+  {
+    q:'在学生会里，最让你有成就感的瞬间是：',
+    opts:[
+      { t:'一场活动下来，账目、物资、流程全都没出错。', d:{office:3}, m:{rigor:3} },
+      { t:'有人说“上次那个问题，现在真的解决了”。', d:{rights:3}, m:{serve:3} },
+      { t:'一笔谈了很久的合作，终于在协议上落笔。', d:{pr:3}, m:{comm:3} },
+      { t:'把一套方法教会别人，他能自己接着做下去。', d:{study:3}, m:{comm:3} }
+    ]
+  },
+  {
+    q:'手机里最舍不得删的是：',
+    opts:[
+      { t:'各种待办、备忘录和表格模板。', d:{office:3}, m:{exec:3} },
+      { t:'和同学的聊天记录，很多是来找我反映问题的。', d:{rights:3}, m:{serve:3} },
+      { t:'演出和比赛的视频，反复看也不腻。', d:{art:3}, m:{create:3} },
+      { t:'收藏的学习资料和课程笔记。', d:{study:3}, m:{rigor:3} }
+    ]
+  },
+  {
+    q:'接手一个全新的项目，第一周你会：',
+    opts:[
+      { t:'先定时间表和每个人的分工，落到表格里。', d:{office:3}, m:{exec:3} },
+      { t:'直接画草图、写文案，先做一个粗糙版本出来。', d:{media:3}, m:{create:3} },
+      { t:'先摸清往届怎么做，找资料、找对标。', d:{study:3}, m:{rigor:3} },
+      { t:'先把人拉到一起定个调子，让大家有劲头。', d:{art:3}, m:{comm:3} }
+    ]
+  },
+  {
+    q:'一条内容要发出去了，你还会再检查一遍的是：',
+    opts:[
+      { t:'时间、地点、人名这些硬信息，一条条核对。', d:{office:3}, m:{rigor:3} },
+      { t:'排版和配图，顺眼不顺眼只有自己知道。', d:{media:3}, m:{create:3} },
+      { t:'同学看了会怎么理解，会不会误解成另一件事。', d:{rights:3}, m:{comm:3} },
+      { t:'里面的数据有没有依据，结论站不站得住。', d:{study:3}, m:{rigor:3} }
+    ]
+  },
+  {
+    q:'一场活动刚结束，你最想先做：',
+    opts:[
+      { t:'把照片和视频剪出来，发一条总结。', d:{media:3}, m:{create:3} },
+      { t:'挨个感谢参与者，把愿意继续合作的人记下来。', d:{pr:3}, m:{serve:3} },
+      { t:'重看现场录像，看哪一段气氛掉了、为什么。', d:{art:3}, m:{exec:3} },
+      { t:'写下这次踩的坑，做成下一届能直接用的手册。', d:{study:3}, m:{rigor:3} }
+    ]
+  },
+  {
+    q:'活动当天开场前二十分钟，音响突然没声了，你第一反应是：',
+    opts:[
+      { t:'立刻找场地方和技术人员，把责任和方案谈定。', d:{pr:3}, m:{comm:3} },
+      { t:'让主持人先上台暖场，把时间拖住。', d:{art:3}, m:{exec:3} },
+      { t:'翻流程表，看哪几个节目能调顺序先顶上。', d:{office:3}, m:{rigor:3} },
+      { t:'去后台安抚紧张的演员，别让人当场崩掉。', d:{rights:3}, m:{serve:3} }
+    ]
+  },
+  {
+    q:'有人说“学生会不就是发发通知”，你最想用哪件事反驳：',
+    opts:[
+      { t:'一份把每场活动都撑住的流程和台账。', d:{office:3}, m:{rigor:3} },
+      { t:'一条真的刷屏、被同学主动转发的推送。', d:{media:3}, m:{create:3} },
+      { t:'一笔谈下来、直接变成活动经费的合作。', d:{pr:3}, m:{comm:3} },
+      { t:'一场满座、散场后大家还在聊的晚会。', d:{art:3}, m:{exec:3} }
+    ]
+  },
+  {
+    q:'二次纳新结束，你最希望自己留下：',
+    opts:[
+      { t:'几个被很多人记住的作品。', d:{media:3}, m:{create:3} },
+      { t:'一个真的被推动解决的校园问题。', d:{rights:3}, m:{serve:3} },
+      { t:'一群愿意继续一起干的人。', d:{art:3}, m:{comm:3} },
+      { t:'一套能一直用下去的方法和资料。', d:{study:3}, m:{rigor:3} }
+    ]
+  }
+];
+
+/* =========================================================
+   3. 类型标签
+   ========================================================= */
+const TYPES = {
+  'comm|create': ['表达型创作者','你先有画面和句子，再想办法让它被看见。'],
+  'comm|exec':   ['统筹型协调者','你既能把人叫齐，也能把事情推到收尾。'],
+  'comm|rigor':  ['条理型沟通者','你把话说到点上，也把细节落在纸上。'],
+  'comm|serve':  ['温度型连接者','你先接住别人的情绪，再谈怎么解决。'],
+  'create|exec': ['落地型创意人','你不只有点子，还能把它做完。'],
+  'create|rigor':['精细型内容控','你在意一个标题的每个字和每个像素的对齐。'],
+  'create|serve':['共情型表达者','你的表达里总有具体的人。'],
+  'exec|rigor':  ['稳重型执行者','事情交到你手上，大概率不会掉。'],
+  'exec|serve':  ['靠谱型服务者','别人一句“麻烦你了”，你会真的办完。'],
+  'rigor|serve': ['耐心型守护者','你愿意为一个小问题反复跑好几趟。']
+};
+
+/* =========================================================
+   4. 计分（纯函数，不做随机）
+   每个部门：得分 / 该部门在 15 题中的理论最高分 = 匹配度
+   ========================================================= */
+function scoreAnswers(answers){
+  const dScore = {}, dMax = {}, mScore = {}, mMax = {};
+  DEPTS.forEach(function(d){ dScore[d.k] = 0; dMax[d.k] = 0; });
+  METRICS.forEach(function(m){ mScore[m.k] = 0; mMax[m.k] = 0; });
+
+  QUESTIONS.forEach(function(q){
+    DEPTS.forEach(function(d){
+      let best = 0;
+      q.opts.forEach(function(o){
+        const v = (o.d && o.d[d.k]) || 0;
+        if (v > best) best = v;
+      });
+      dMax[d.k] += best;
+    });
+    METRICS.forEach(function(m){
+      let best = 0;
+      q.opts.forEach(function(o){
+        const v = (o.m && o.m[m.k]) || 0;
+        if (v > best) best = v;
+      });
+      mMax[m.k] += best;
+    });
+  });
+
+  QUESTIONS.forEach(function(q, i){
+    const o = q.opts[answers[i]];
+    if (!o) return;
+    Object.keys(o.d || {}).forEach(function(k){ dScore[k] += o.d[k]; });
+    Object.keys(o.m || {}).forEach(function(k){ mScore[k] += o.m[k]; });
+  });
+
+  const depts = DEPTS.map(function(d){
+    const pct = dMax[d.k] ? (dScore[d.k] / dMax[d.k]) * 100 : 0;
+    return { k:d.k, ch:d.ch, name:d.name, sub:d.sub, color:d.color, short:d.short,
+             fit:d.fit, need:d.need, do:d.do, advice:d.advice, tip:d.tip, warn:d.warn,
+             score:dScore[d.k], max:dMax[d.k], pct:pct };
+  }).sort(function(a, b){ return (b.pct - a.pct) || (b.score - a.score); });
+
+  const metrics = METRICS.map(function(m){
+    const pct = mMax[m.k] ? (mScore[m.k] / mMax[m.k]) * 100 : 0;
+    return { k:m.k, name:m.name, desc:m.desc, score:mScore[m.k], max:mMax[m.k], pct:pct };
+  }).sort(function(a, b){ return b.pct - a.pct; });
+
+  return { depts:depts, metrics:metrics };
+}
+
+/* =========================================================
+   5. 状态与渲染
+   ========================================================= */
+const state = {
+  idx: 0,
+  answers: new Array(QUESTIONS.length).fill(null),
+  showMissing: false
+};
+
+const LETTERS = 'ABCD';
+
+function $(sel){ return document.querySelector(sel); }
+
+function showScreen(name){
+  ['home','quiz','result'].forEach(function(n){
+    const el = document.getElementById('screen-' + n);
+    if (el) el.classList.toggle('is-active', n === name);
+  });
+}
+
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('is-on');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove('is-on'); }, 2600);
+}
+
+function scrollTop(){
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderChips(){
+  const box = $('#chips');
+  if (!box) return;
+  box.innerHTML = DEPTS.map(function(d){
+    return '<span class="chip"><i style="background:' + d.color + '">' + d.ch + '</i>' + d.name + '</span>';
+  }).join('');
+}
+
+function updateProgress(){
+  const done = state.answers.filter(function(a){ return a !== null; }).length;
+  $('#qCounter').textContent = '第 ' + (state.idx + 1) + ' / ' + QUESTIONS.length + ' 题';
+  $('#qAnswered').textContent = '已答 ' + done + ' / ' + QUESTIONS.length;
+  $('#progressBar').style.width = (done / QUESTIONS.length * 100) + '%';
+  const nextBtn = $('#nextBtn');
+  nextBtn.textContent = (state.idx === QUESTIONS.length - 1) ? '生成结果' : '下一题';
+  $('#prevBtn').disabled = (state.idx === 0);
+  const finishBtn = $('#finishBtn');
+  if (finishBtn) finishBtn.hidden = (done < QUESTIONS.length);
+}
+
+function renderDots(){
+  const box = $('#dots');
+  box.innerHTML = QUESTIONS.map(function(q, i){
+    const cls = ['dot'];
+    if (state.answers[i] !== null) cls.push('is-done');
+    else if (state.showMissing) cls.push('is-miss');
+    if (i === state.idx) cls.push('is-cur');
+    return '<button type="button" class="' + cls.join(' ') + '" data-i="' + i + '" ' +
+           'aria-label="第 ' + (i + 1) + ' 题' + (state.answers[i] !== null ? '，已作答' : '，未作答') + '"></button>';
+  }).join('');
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[state.idx];
+  const card = $('#qcard');
+  $('#qKicker').textContent = '情境 ' + String(state.idx + 1).padStart(2, '0');
+  $('#qTitle').textContent = q.q;
+  const cur = state.answers[state.idx];
+  $('#opts').innerHTML = q.opts.map(function(o, i){
+    const sel = (cur === i);
+    return '<button type="button" class="opt' + (sel ? ' is-sel' : '') + '" data-i="' + i + '" aria-pressed="' + sel + '">' +
+             '<span class="opt-k">' + LETTERS[i] + '</span>' +
+             '<span class="opt-t">' + o.t + '</span>' +
+             '<span class="opt-check" aria-hidden="true"></span>' +
+           '</button>';
+  }).join('');
+  card.classList.remove('anim');
+  void card.offsetWidth;
+  card.classList.add('anim');
+}
+
+function selectOption(i){
+  state.answers[state.idx] = i;
+  state.showMissing = false;
+  Array.prototype.forEach.call($('#opts').children, function(el, idx){
+    const on = (idx === i);
+    el.classList.toggle('is-sel', on);
+    el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  updateProgress();
+  renderDots();
+}
+
+function goToQuestion(i){
+  state.idx = Math.max(0, Math.min(QUESTIONS.length - 1, i));
+  renderQuestion();
+  updateProgress();
+  renderDots();
+  scrollTop();
+}
+
+function next(){
+  if (state.idx < QUESTIONS.length - 1){
+    goToQuestion(state.idx + 1);
+    return;
+  }
+  const missing = [];
+  state.answers.forEach(function(a, i){ if (a === null) missing.push(i); });
+  if (missing.length){
+    state.showMissing = true;
+    renderDots();
+    toast('还有 ' + missing.length + ' 题没有作答，已跳到第 ' + (missing[0] + 1) + ' 题');
+    goToQuestion(missing[0]);
+    return;
+  }
+  renderResult();
+}
+
+/* ---------- 结果渲染 ---------- */
+function renderResult(){
+  const r = scoreAnswers(state.answers);
+  const top = r.depts[0];
+  const second = r.depts[1];
+  const m1 = r.metrics[0];
+  const m2 = r.metrics[1];
+  const typeKey = [m1.k, m2.k].sort().join('|');
+  const type = TYPES[typeKey] || ['综合型选手', '你的能力分布比较均衡，适合在多线协作里找到自己的位置。'];
+
+  // 找到最能说明匹配的那道题
+  let qi = 0, qs = -1;
+  QUESTIONS.forEach(function(q, i){
+    const o = q.opts[state.answers[i]];
+    const s = (o && o.d && o.d[top.k]) || 0;
+    if (s > qs){ qs = s; qi = i; }
+  });
+  const quoteText = QUESTIONS[qi].opts[state.answers[qi]].t;
+
+  const pct = Math.round(top.pct);
+  const secPct = Math.round(second.pct);
+
+  const dimText = '你的前两项能力是「' + m1.name + '」和「' + m2.name + '」。前者意味着你' + m1.desc +
+                  '，后者让你' + m2.desc + '。' + top.need + '——这正是同一套动作。';
+
+  const html =
+    '<div class="result-hero">' +
+      '<div class="ring-wrap">' +
+        '<svg class="ring" viewBox="0 0 120 120" aria-hidden="true">' +
+          '<circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="9"/>' +
+          '<circle id="ringFg" cx="60" cy="60" r="54" fill="none" stroke="#F7B27A" stroke-width="9" ' +
+            'stroke-linecap="round" transform="rotate(-90 60 60)" ' +
+            'stroke-dasharray="339.292" stroke-dashoffset="339.292"/>' +
+        '</svg>' +
+        '<div class="ring-txt"><b>' + pct + '<i>%</i></b><span>匹配度</span></div>' +
+      '</div>' +
+      '<div class="rh-main">' +
+        '<span class="rh-kicker">最匹配部门</span>' +
+        '<h2>' + top.name + '</h2>' +
+        '<p class="rh-sub">' + top.sub + ' · 校学生会</p>' +
+        '<div class="tagrow">' +
+          '<span class="tag">' + type[0] + '</span>' +
+          '<span class="tag tag-soft">备选：' + second.name + ' ' + secPct + '%</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rh-side">' +
+        '<p class="rh-side-t">能力速览</p>' +
+        r.metrics.slice(0, 3).map(function(m){
+          const v = Math.round(m.pct);
+          return '<div class="rh-mini">' +
+                   '<span>' + m.name + '</span>' +
+                   '<i><b style="width:' + v + '%"></b></i>' +
+                   '<em>' + v + '</em>' +
+                 '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="panel">' +
+      '<h3>为什么是这个部门</h3>' +
+      '<p>' + top.fit + '</p>' +
+      '<div class="quote"><span>你自己给出的证据</span><q>' + quoteText + '</q></div>' +
+      '<p>' + dimText + '</p>' +
+      '<p class="muted">如果' + top.name + '这次名额紧张，' + second.name + '同样能接住你（' + secPct + '%）。' +
+        second.short + '：' + second.need + '。</p>' +
+    '</div>' +
+
+    '<div class="panel">' +
+      '<h3>你的能力维度</h3>' +
+      '<p class="panel-sub">每个选项只归属一个维度。百分比＝在出现该维度的题目里，你选中它的比例；五项口径一致，可以直接横向比较。</p>' +
+      '<div class="bars">' +
+        r.metrics.map(function(m){
+          const v = Math.round(m.pct);
+          return '<div class="bar-row">' +
+                   '<span class="bar-label">' + m.name + '</span>' +
+                   '<span class="bar-track"><i class="bar-fill" data-w="' + v + '"></i></span>' +
+                   '<span class="bar-val">' + v + '%</span>' +
+                 '</div>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="panel">' +
+      '<h3>六个部门的匹配度</h3>' +
+      '<p class="panel-sub">每个选项只指向一个部门。匹配度＝你选中该部门选项的次数 ÷ 该部门在 15 题里出现的次数，同一套答案只得出这一组数字。0% 只说明这套答案里没有出现该部门的信号，不代表你做不了。</p>' +
+      r.depts.map(function(d, i){
+        const v = Math.round(d.pct);
+        const flag = (i === 0)
+          ? '<span class="mini-flag">最匹配</span>'
+          : (i === 1 ? '<span class="mini-flag blue">备选</span>' : '');
+        return '<div class="rank-row' + (i === 0 ? ' is-top' : '') + '">' +
+                 '<span class="rank-name">' + d.name + flag + '<em>' + d.sub + '</em></span>' +
+                 '<span class="rank-pct">' + v + '%</span>' +
+                 '<span class="rank-bar"><i data-w="' + v + '"></i></span>' +
+               '</div>';
+      }).join('') +
+    '</div>' +
+
+    '<div class="panel">' +
+      '<h3>' + top.name + '的日常在做什么</h3>' +
+      '<ul class="dot-list">' +
+        top.do.map(function(t){ return '<li>' + t + '</li>'; }).join('') +
+      '</ul>' +
+    '</div>' +
+
+    '<div class="panel">' +
+      '<h3>二面前的三步准备</h3>' +
+      '<ol class="steps">' +
+        top.advice.map(function(t){ return '<li>' + t + '</li>'; }).join('') +
+      '</ol>' +
+    '</div>' +
+
+    '<div class="two-col">' +
+      '<div class="mini-card"><h4>面试时可以这么说</h4><p>' + top.tip + '</p></div>' +
+      '<div class="mini-card mini-warn"><h4>也要提前知道</h4><p>' + top.warn + '</p></div>' +
+    '</div>' +
+
+    '<div class="panel">' +
+      '<h3>我的答案 <span class="panel-tag">点击任意一题可修改</span></h3>' +
+      '<div class="ans-list">' +
+        QUESTIONS.map(function(q, i){
+          const o = q.opts[state.answers[i]];
+          return '<button type="button" class="ans-row" data-i="' + i + '">' +
+                   '<span class="ans-n">' + (i + 1) + '</span>' +
+                   '<span class="ans-body">' +
+                     '<span class="ans-q">' + q.q + '</span>' +
+                     '<span class="ans-t">' + (o ? LETTERS[state.answers[i]] + '. ' + o.t : '未作答') + '</span>' +
+                   '</span>' +
+                   '<span class="ans-edit">修改</span>' +
+                 '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+
+    '<div class="result-actions">' +
+      '<button class="btn btn-primary" id="retryBtn">重新测试</button>' +
+      '<button class="btn btn-ghost" id="reviewBtn">回到第 1 题检查</button>' +
+    '</div>' +
+    '<p class="result-note">结果由 ' + QUESTIONS.length + ' 道题逐项累加得出，仅供部门沟通与自我了解参考，<br>不构成心理或职业测评诊断。全部计算在本机浏览器完成。</p>';
+
+  $('#resultBody').innerHTML = html;
+  showScreen('result');
+  scrollTop();
+
+  const applyAnim = function(){
+    document.querySelectorAll('#resultBody .bar-fill, #resultBody .rank-bar i').forEach(function(el){
+      el.style.width = el.getAttribute('data-w') + '%';
+    });
+    const ring = document.getElementById('ringFg');
+    if (ring){
+      const offset = 339.292 * (1 - Math.min(100, top.pct) / 100);
+      ring.style.strokeDashoffset = String(offset);
+    }
+  };
+  requestAnimationFrame(applyAnim);
+  setTimeout(applyAnim, 160);
+}
+
+/* ---------- 重置 ---------- */
+function resetAndStart(){
+  state.answers = new Array(QUESTIONS.length).fill(null);
+  state.idx = 0;
+  state.showMissing = false;
+  showScreen('quiz');
+  renderQuestion();
+  updateProgress();
+  renderDots();
+  scrollTop();
+}
+
+/* =========================================================
+   6. 事件绑定
+   ========================================================= */
+function init(){
+  renderChips();
+  renderDots();
+  updateProgress();
+
+  $('#startBtn').addEventListener('click', resetAndStart);
+  $('#nextBtn').addEventListener('click', next);
+  $('#prevBtn').addEventListener('click', function(){
+    if (state.idx > 0) goToQuestion(state.idx - 1);
+  });
+
+  $('#opts').addEventListener('click', function(e){
+    const btn = e.target.closest('.opt');
+    if (!btn) return;
+    selectOption(Number(btn.getAttribute('data-i')));
+  });
+
+  $('#dots').addEventListener('click', function(e){
+    const btn = e.target.closest('.dot');
+    if (!btn) return;
+    goToQuestion(Number(btn.getAttribute('data-i')));
+  });
+
+  $('#resultBody').addEventListener('click', function(e){
+    const ansRow = e.target.closest('.ans-row');
+    if (ansRow){
+      showScreen('quiz');
+      goToQuestion(Number(ansRow.getAttribute('data-i')));
+      toast('改完答案后点「查看结果」，会重新计算');
+      return;
+    }
+    if (e.target.closest('#retryBtn')){
+      if (window.confirm('重新测试会清空当前所有答案，确定吗？')) resetAndStart();
+      return;
+    }
+    if (e.target.closest('#reviewBtn')){
+      showScreen('quiz');
+      goToQuestion(0);
+      toast('逐题检查，改完点「查看结果」');
+    }
+  });
+
+  const finishBtn = $('#finishBtn');
+  if (finishBtn){
+    finishBtn.addEventListener('click', function(){
+      if (state.answers.filter(function(a){ return a !== null; }).length < QUESTIONS.length){
+        toast('还有题目没有作答');
+        return;
+      }
+      renderResult();
+    });
+  }
+
+  document.addEventListener('keydown', function(e){
+    if (!$('#screen-quiz').classList.contains('is-active')) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+    if (e.key >= '1' && e.key <= '4'){
+      const i = Number(e.key) - 1;
+      if (i < QUESTIONS[state.idx].opts.length) selectOption(i);
+      e.preventDefault();
+    } else if (e.key === 'ArrowRight' || e.key === 'Enter'){
+      next();
+      e.preventDefault();
+    } else if (e.key === 'ArrowLeft'){
+      if (state.idx > 0) goToQuestion(state.idx - 1);
+      e.preventDefault();
+    }
+  });
+}
+
+if (typeof document !== 'undefined') init();
+</script>
+</body>
+</html>
